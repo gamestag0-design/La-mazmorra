@@ -1,5 +1,3 @@
-import os 
-
 r = 10
 
 def __sala__3_1():

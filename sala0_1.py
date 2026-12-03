@@ -4,7 +4,7 @@ def __sala__0_1():
     for i in  range(r):
         for j in range(r):
             if (
-                (j > 2 and i in (4,5)) # Derecha
+                (j > 2 and i in (4,5))
                 ):
                 print(' ', end =' ')
             elif i < 2 or i >= r - 2 or j < 2 or j >= r - 2:

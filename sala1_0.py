@@ -1,5 +1,4 @@
 
-
 r = 10
 def __sala__1_0():
     for i in  range(r):

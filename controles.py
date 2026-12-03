@@ -18,9 +18,9 @@ def __leer_tecla__():
     return None
 
 def __borrar_personaje__(x, y):
-    print(f"\033[{y};{x}H ", end="", flush=True)
+    print(f'\033[{y};{x}H ', end='', flush=True)
 
-def __mover_personaje__(x,y, paredes):
+def __mover_personaje__(x,y, paredes, eventos, enemigos):
     __personaje__(x, y)
     while True:
 
@@ -40,11 +40,15 @@ def __mover_personaje__(x,y, paredes):
         nx = max(1, nx)
         ny = max(1, ny)
 
-        if (nx, ny) != (x,y) and (nx , ny) not in paredes:
+        if (nx, ny) in enemigos:
+            enemigos[(nx, ny)]()
+
+        elif (nx, ny) != (x,y) and (nx , ny) not in paredes:
             __borrar_personaje__(x,y)
             x, y = nx, ny
             __personaje__(x, y)
 
-        
-
+            if (x,y) in eventos:
+                eventos[(x,y)]()
+                
     return x, y
